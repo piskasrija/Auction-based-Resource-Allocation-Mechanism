@@ -1,0 +1,30 @@
+{% extends 'general/base.html' %}
+{% block mainblock %}
+{% load staticfiles %}
+<link href="{% static 'css/mystyle2.css' %}">
+			{% if form.errors %}
+				<p style="color: red; font-family:Aldrich; font-size:20px">Your username and password didn't match. Please try again.</p>
+			{% endif %}
+            <div style="background:rgba(0,0,0,0.2);border:3px solid white;border-radius:9px;float:left;padding:50px;margin-top:3%;margin-left:20%; font-family:Aldrich">
+			<form method="post" autocomplete=off>
+            <img src="{% static 'images/user.png' %}" style="margin-top:-55%;margin-left:30%;"/>
+			{% csrf_token %}
+				<input type="hidden" name="next" value="{{ next }}" />
+				{% for field in form %}
+					<p>
+						<p style="color:white">{{ field.label_tag }}</p>
+						{{ field }}<br/><br/>
+						{% for error in field.errors %}
+							<p style="color: red">{{ error }}</p>
+						{% endfor %}
+					{% if field.help_text %}
+						<p><small style="color: grey">{{ field.help_text }}</small></p>
+					{% endif %}
+					</p>
+				{% endfor %}
+					<button type="submit" class="btn-login" style="margin-left:20%;">Log in</button><br/>
+			</form>
+            <br/>
+            <a href="{% url 'general:registration' %}" style="color:white;text-decoration:none">New User?? register Here... </a>
+            </div>
+            <img src="{% static 'images/userside.png' %}" style="padding:20px;width:500px;height:300px;margin-left:5%;margin-top:15%;"/>{% endblock %}

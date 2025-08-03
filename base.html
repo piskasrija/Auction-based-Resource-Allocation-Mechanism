@@ -1,0 +1,107 @@
+{% load staticfiles %}
+<html>
+<style>
+body{
+/*background:url({% static 'images/bg.jpg' %});
+  background-repeat: no-repeat, repeat;*/
+  background-size: 100% 100%;
+  position: relative;
+      font-family: Aldrich;
+}
+body:after {
+    content : "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-image: url({% static 'images/bg.jpg' %});
+    width: 100%;
+    height: 100%;
+    opacity : 0.9;
+    z-index: -1;
+        font-family: Aldrich;
+}
+input[type=submit],button
+{
+width:100px;
+height:30px;
+background:none;
+color:white;
+font-size:18px;
+border:1px solid white;
+}
+button:hover{
+color:black;
+background:white;
+border:1px solid white;
+border-radius:5px;
+}
+input[type=password], input[type=text], input[type=email]{
+border:1px solid white;
+background:none;
+padding:10px;
+color:white;
+}
+.tit{
+color:white;
+text-align:center;
+padding-top:20px;
+font-size:30px;
+font-family: File;
+}
+@font-face {
+    font-family: myFirstFont;
+    src: url({% static 'font/Apple Chancery.ttf' %});
+}
+select{
+border:1px solid white;
+background:none;
+padding:10px;
+color:white;
+}
+option{
+background:black;
+}
+a{
+text-decoration:none;
+color:white;
+}
+.menus{
+float:right;
+margin-right:80px;
+}
+li{
+padding:15px;
+margin-right:15px;
+float:left;
+list-style: none;
+}
+li.current{
+background:white;
+}
+li.current>a{
+color:black;
+}
+table{
+background:white;
+width:800px;
+margin-left:20%;
+margin-top:10%;
+border-collapse:collapse;
+}
+th{
+padding:20px;
+background:rgb(0,205,205);
+}
+td{
+background:rgb(238,238,238);
+text-align:center;
+}
+table tr:hover td {background-color: white;}
+</style>
+<body>
+<head><p class="tit">Auction Based Resource Allocation mechanism </p></head>
+{% block mainblock %}
+{% endblock %}
+</body>
+</html>

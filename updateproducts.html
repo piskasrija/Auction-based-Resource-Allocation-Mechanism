@@ -1,0 +1,25 @@
+{% extends 'general/base.html' %}
+{% block mainblock %}
+{% load staticfiles %}
+<ul class="menus">
+<li  class="current"><a href="{% url 'serviceprovider:home' %}"><font size="" color="red">Home</a></li>
+<li><a href="{% url 'serviceprovider:viewproducts' %}"><font size="" color="red">View Products</a></li>
+<li><a href="{% url 'serviceprovider:addproduct' %}"><font size="" color="red">Add Product</a></li>
+<li><a href="{% url 'serviceprovider:uploadedproducts' %}"><font size="" color="red">Products Uploaded</a></li>
+<li><a href="{% url 'serviceprovider:chartpage' 'spline'   %}"><font size="" color="red">Chart</a></li>
+<li><a href="{% url 'general:logout' %}"><font size="" color="red">Logout</a></li>
+</ul>
+
+<form method="post" enctype="multipart/form-data" style="margin-left:500px;margin-top:200px;">
+{% csrf_token %}
+Name:<br/>{{form.name}}{{book.name}}<br/><br/>
+Weight:<br/>{{form.weight}}{{book.weight}}<br/><br/>
+Price:<br/>{{form.price}}{{book.price}}<br/><br/>
+Description:<br/>{{form.description}}{{book.description}}<br/><br/>
+Category:<br/>{{form.category}}{{book.category}}<br/><br/>
+state:<br/>{{form.state}}{{book.state}}<br/><br/>
+city:<br/>{{form.city}}{{book.city}}<br/><br/>
+Images:<br/>{{form.images}}<br/><br/><br/>
+<input type="submit" name="submit" value="submit">
+</form>
+{% endblock %}

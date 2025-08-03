@@ -1,0 +1,142 @@
+{% extends 'general/base.html' %}
+{% block mainblock %}
+{% load staticfiles %}
+<ul class="menus">
+<li><a href="{% url 'consumer:home' %}">Home</a></li>
+<li><a href="{% url 'consumer:order' %}">Orders</a></li>
+<li><a href="{% url 'consumer:addrating' %}">Add Rating</a></li>
+<li class="current"><a href="{% url 'consumer:graph' 'cost' %}">Graph</a></li>
+<li><a href="{% url 'general:logout' %}">Logout</a></li>
+</ul><br/>
+
+{% if chart_value == 'cost' %}
+<a href="{% url 'consumer:graph' 'cost' %}" style="background:white;color:black;float:left;margin-left:25%;margin-top:10%;margin-bottom:5%;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">Cost</a>
+<a href="{% url 'consumer:graph' 'quality' %}"  style="float:left;margin-left:5%;margin-top:10%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">Quality</a>
+<a href="{% url 'consumer:graph' 'flexibitilty' %}"  style="float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">flexibitilty</a>
+<a href="{% url 'consumer:graph' 'trust' %}"  style="float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">trust</a>
+<a href="{% url 'consumer:graph' 'timedelivery' %}"  style="float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">timedelivery</a>
+{% elif chart_value == 'quality' %}
+<a href="{% url 'consumer:graph' 'cost' %}" style="float:left;margin-left:25%;margin-top:10%;margin-bottom:5%;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">Cost</a>
+<a href="{% url 'consumer:graph' 'quality' %}"  style="background:white;color:black;float:left;margin-left:5%;margin-top:10%;margin-bottom:5%;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">Quality</a>
+<a href="{% url 'consumer:graph' 'flexibitilty' %}"  style="float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">flexibitilty</a>
+<a href="{% url 'consumer:graph' 'trust' %}"  style="float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">trust</a>
+<a href="{% url 'consumer:graph' 'timedelivery' %}"  style="float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">timedelivery</a>
+{% elif chart_value == 'flexibitilty' %}
+<a href="{% url 'consumer:graph' 'cost' %}" style="float:left;margin-left:25%;margin-top:10%;margin-bottom:5%;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">Cost</a>
+<a href="{% url 'consumer:graph' 'quality' %}"  style="float:left;margin-left:5%;margin-top:10%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">Quality</a>
+<a href="{% url 'consumer:graph' 'flexibitilty' %}"  style="background:white;color:black;float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">flexibitilty</a>
+<a href="{% url 'consumer:graph' 'trust' %}"  style="float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">trust</a>
+<a href="{% url 'consumer:graph' 'timedelivery' %}"  style="float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">timedelivery</a>
+{% elif chart_value == 'trust' %}
+<a href="{% url 'consumer:graph' 'cost' %}" style="float:left;margin-left:25%;margin-top:10%;margin-bottom:5%;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">Cost</a>
+<a href="{% url 'consumer:graph' 'quality' %}"  style="float:left;margin-left:5%;margin-top:10%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">Quality</a>
+<a href="{% url 'consumer:graph' 'flexibitilty' %}"  style="float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">flexibitilty</a>
+<a href="{% url 'consumer:graph' 'trust' %}"  style="background:white;color:black;float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">trust</a>
+<a href="{% url 'consumer:graph' 'timedelivery' %}"  style="float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">timedelivery</a>
+{% elif chart_value == 'timedelivery' %}
+<a href="{% url 'consumer:graph' 'cost' %}" style="float:left;margin-left:25%;margin-top:10%;margin-bottom:5%;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">Cost</a>
+<a href="{% url 'consumer:graph' 'quality' %}"  style="float:left;margin-left:5%;margin-top:10%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">Quality</a>
+<a href="{% url 'consumer:graph' 'flexibitilty' %}"  style="float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">flexibitilty</a>
+<a href="{% url 'consumer:graph' 'trust' %}"  style="float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">trust</a>
+<a href="{% url 'consumer:graph' 'timedelivery' %}"  style="background:white;color:black;float:left;margin-left:5%;margin-top:5%;margin-bottom:5%;;;padding-left:15px;padding-right:15px;padding-top:8px;padding-bottom:8px;">timedelivery</a>
+{% endif %}
+{% load staticfiles %}
+<div class="container">
+                <div class="row-fluid">
+                    <div class="span12">
+                        <div class="hero-unit-table">
+                            <div class="charts_container">
+                                <div class="chart_container">
+                                    <div class="alert alert-info"><p style="color:white"></div>  
+                                    <canvas id="motorcycle_graph" width="1100" height="400">
+                                        Your web-browser does not support the HTML 5 canvas element.
+                                    </canvas>
+                                </div>
+                            </div>
+						</div>
+
+
+<script src="{% static 'js/awesomechart.js' %}"></script>
+
+<script type="application/javascript">
+    var motorcycle_chart = new AwesomeChart('motorcycle_graph');
+    {% if chart_value == 'cost' %}
+    motorcycle_chart.data = [
+    {% for orph in object_list %}
+			{{orph.rpcost}},
+		{% endfor %}
+    ];
+
+    motorcycle_chart.labels = [
+	{% for orph in object_list %}
+			"{{orph.prod.name}}",
+		{% endfor %}
+	];
+    motorcycle_chart.chartType = "bar";
+    
+    {% elif chart_value == 'quality' %}
+    motorcycle_chart.data = [
+    {% for orph in object_list %}
+			{{orph.rpquality}},
+		{% endfor %}
+    ];
+
+    motorcycle_chart.labels = [
+    {% for orph in object_list %}
+			"{{orph.prod.name}}",
+		{% endfor %}
+        ];
+    motorcycle_chart.chartType = "bar";
+        
+    {% elif chart_value == 'flexibitilty' %}
+    motorcycle_chart.data = [
+    {% for orph in object_list %}
+			{{orph.rsflexibitilty}},
+		{% endfor %}
+    ];
+
+    motorcycle_chart.labels = [
+    {% for orph in object_list %}
+			{{orph.rsflexibitilty}},
+		{% endfor %}
+        ];
+    motorcycle_chart.chartType = "bar";
+        
+    {% elif chart_value == 'trust' %}
+    motorcycle_chart.data = [
+    {% for orph in object_list %}
+			{{orph.rstrust}},
+		{% endfor %}
+    ];
+
+    motorcycle_chart.labels = [
+    {% for orph in object_list %}
+			"{{orph.prod.name}}",
+		{% endfor %}
+        ];
+    motorcycle_chart.chartType = "bar";
+        
+    {% elif chart_value == 'timedelivery' %}
+    motorcycle_chart.data = [
+    {% for orph in object_list %}
+			{{orph.rstimedelivery}},
+		{% endfor %}
+    ];
+
+    motorcycle_chart.labels = [
+    {% for orph in object_list %}
+			"{{orph.prod.name}}",
+		{% endfor %}
+        ];
+        motorcycle_chart.chartType = "pareto";
+    {% endif %}
+    motorcycle_chart.colors = ['gold', 'skyblue', '#FF6600', 'pink', 'darkblue', 'lightpink', 'green'];
+    motorcycle_chart.randomColors = true;
+    motorcycle_chart.animate = true;
+    motorcycle_chart.animationFrames = 30;
+    motorcycle_chart.draw();
+</script>
+                        </div>
+                    </div>
+                </div>
+                {% endblock %}

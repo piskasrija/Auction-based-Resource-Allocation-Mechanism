@@ -1,0 +1,31 @@
+{% extends 'general/base.html' %}
+{% block mainblock %}
+{% load staticfiles %}
+<ul class="menus">
+<li class="current"><a href="{% url 'consumer:home' %}">Home</a></li>
+<li><a href="{% url 'consumer:order' %}">Orders</a></li>
+<li><a href="{% url 'consumer:addrating' %}">Add Rating</a></li>
+<li><a href="{% url 'consumer:graph' 'cost' %}">Graph</a></li>
+<li><a href="{% url 'general:logout' %}">Logout</a></li>
+</ul><br/>
+<table>
+<tr>
+<th>Product</th>
+<th>Number</th>
+<th>Price</th>
+<th>Description</th>
+<th>Image</th>
+<th>View</th>
+</tr>
+{% for book in object_list %}
+		<tr>
+        <td>{{ book.name }}</td>
+        <td>{{ book.weight }}</td>
+        <td>{{ book.price }}</td>
+        <td>{{ book.description }}</td>
+        <td><a href="{{ book.images.url }}" target="_blank"><img src="{{ book.images.url }}" style="width:100px;height:100px;"></a></td>
+        <td><a href="{% url 'consumer:view_det' book.id %}" style="color:red">view</a></td>
+{% endfor %}
+</tr>
+</table>
+{% endblock %}
